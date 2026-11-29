@@ -204,3 +204,13 @@ CREATE POLICY "Users can view own extension tokens" ON public.extension_tokens F
 CREATE POLICY "Users can insert own extension tokens" ON public.extension_tokens FOR INSERT WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "Users can update own extension tokens" ON public.extension_tokens FOR UPDATE USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
 CREATE POLICY "Users can delete own extension tokens" ON public.extension_tokens FOR DELETE USING (auth.uid() = user_id);
+
+-- Grants for Supabase Client Access
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL ROUTINES IN SCHEMA public TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON ROUTINES TO anon, authenticated, service_role;
+
