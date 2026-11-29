@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "CourseCue — Academic Deadline Capture",
+  "version": "1.0.0",
+  "description": "Never miss an academic deadline again. Instant right-click deadline capture from Discord, Moodle, and email.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "alarms",
+    "notifications",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://*.supabase.co/*"
+  ],
+  "background": {
+    "service_worker": "src/background/serviceWorker.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "CourseCue"
+  }
+}
