@@ -269,9 +269,39 @@ export default function SettingsPage() {
                     onChange={(e) => setTimezone(e.target.value)}
                     className="flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
-                    {Intl.supportedValuesOf('timeZone').map(tz => (
-                      <option key={tz} value={tz}>{tz.replace(/_/g, ' ')}</option>
-                    ))}
+                    <optgroup label="North America">
+                      <option value="America/New_York">Eastern Time (US & Canada)</option>
+                      <option value="America/Chicago">Central Time (US & Canada)</option>
+                      <option value="America/Denver">Mountain Time (US & Canada)</option>
+                      <option value="America/Los_Angeles">Pacific Time (US & Canada)</option>
+                      <option value="America/Anchorage">Alaska</option>
+                      <option value="Pacific/Honolulu">Hawaii</option>
+                      <option value="America/Toronto">Toronto</option>
+                      <option value="America/Vancouver">Vancouver</option>
+                    </optgroup>
+                    <optgroup label="Europe & UK">
+                      <option value="Europe/London">London / GMT</option>
+                      <option value="Europe/Paris">Central European Time (Paris, Berlin, Rome)</option>
+                      <option value="Europe/Helsinki">Eastern European Time (Helsinki, Athens)</option>
+                      <option value="Europe/Dublin">Dublin</option>
+                    </optgroup>
+                    <optgroup label="Asia & Pacific">
+                      <option value="Asia/Dhaka">Dhaka (BST)</option>
+                      <option value="Asia/Kolkata">India Standard Time (IST)</option>
+                      <option value="Asia/Singapore">Singapore (SGT)</option>
+                      <option value="Asia/Tokyo">Tokyo / Japan (JST)</option>
+                      <option value="Asia/Seoul">Seoul (KST)</option>
+                      <option value="Asia/Shanghai">Beijing / Shanghai (CST)</option>
+                      <option value="Asia/Dubai">Gulf Standard Time (Dubai)</option>
+                    </optgroup>
+                    <optgroup label="Australia & Oceania">
+                      <option value="Australia/Sydney">Sydney / Melbourne (AEST)</option>
+                      <option value="Australia/Perth">Perth (AWST)</option>
+                      <option value="Pacific/Auckland">Auckland (NZST)</option>
+                    </optgroup>
+                    <optgroup label="Universal">
+                      <option value="UTC">Coordinated Universal Time (UTC)</option>
+                    </optgroup>
                   </select>
                   <p className="text-[11px] text-slate-400">
                     Dates and relative deadlines are interpreted anchored to this timezone.
