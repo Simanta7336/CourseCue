@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "npm --workspace=@coursecue/web run dev",
     "build": "npm --workspace=@coursecue/shared run build && npm --workspace=@coursecue/web run build && npm --workspace=@coursecue/extension run build",
+    "build:web": "npm --workspace=@coursecue/shared run build && npm --workspace=@coursecue/web run build",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "npm --workspace=@coursecue/shared run typecheck && npm --workspace=@coursecue/web run typecheck && npm --workspace=@coursecue/extension run typecheck"
